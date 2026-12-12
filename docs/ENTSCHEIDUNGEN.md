@@ -10,3 +10,5 @@
 - 2026-12-12 — Fotos im Dateispeicher von Supabase; Art, Kurzname und getragene Outfits in der Supabase-Datenbank — gehört zum festen Stack
 - 2026-12-12 — Outfit-Zufall nach Art rechnet die App selbst, keine KI — Slice 1 laut Produkt-Brief (KI kommt in Slice 2)
 - 2026-12-12 — Schon getragene Outfits dürfen wieder vorgeschlagen werden und zeigen, wann sie zuletzt getragen wurden — Entscheidung der Product Ownerin/des Product Owners am 12.12.2026
+- 2026-12-12 — Slice 1 ist die Capsule aus 16 Teilen im festen Raster mit zehn Looks. Zufall nach Art, Anlass, Kleid und „Zuletzt getragen am …“ gelten nicht mehr (Slice 2). — Projektbeschreibung in Linear (Entscheidung Markus/Product Owner)
+- 2026-12-12 — Look: Marke „Archive Studio“ aus Figma (Datei Archive-Studio); Tokens in src/app/globals.css, Schriften DM Serif Display und Albert Sans über next/font/google — INN-10
