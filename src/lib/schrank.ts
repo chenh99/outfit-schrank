@@ -69,3 +69,8 @@ export async function ladeTeile() {
     .order("feld")
     .returns<Teil[]>();
 }
+
+// Wie viele Tage der Runde schon getragen sind (0 bis 27) – INN-8.
+export async function ladeFortschritt() {
+  return supabase.from("getragen").select("tag", { count: "exact", head: true });
+}
