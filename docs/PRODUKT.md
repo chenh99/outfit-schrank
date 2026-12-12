@@ -1,6 +1,6 @@
 # Produkt-Brief — Outfit aus dem eigenen Schrank
 
-**Stand:** 12.12.2026 — aus Brief und Miro (Tag 1–4) zusammengeführt
+**Stand:** 12.12.2026 — aus Brief und Miro (Tag 1–4) zusammengeführt; schon getragene Outfits dürfen wieder vorkommen (12.12.2026)
 
 ## 1. Für wen?
 Berufstätige Frauen zwischen 20 und 45 mit mittlerem Einkommen und Kundenterminen, am Arbeitsmorgen vor dem Kleiderschrank. Sie möchte mühelos stilvoll und professionell (aber nicht zu streng) angezogen in die Arbeit kommen, ihre eigene Individualität zeigen und hat in der Früh wenig Zeit.
@@ -22,8 +22,8 @@ Eine Web-App, in der Berufstätige Fotos ihrer eigenen Teile hochladen und am Ar
 ## 5. Was gehört ins MVP? (3–5 Stichworte)
 - Fotos hochladen: je Foto Art (Jacke, Oberteil, Unterteil, Kleid, Schuhe) und Kurzname angeben
 - Anlass wählen (z. B. „Kundentermin“)
-- Outfit per Zufall nach Art zusammenstellen – nie eines, das schon getragen wurde
-- Vorschlag ansehen: die Teile mit Fotos und der Satz „Heute: … So hast du das noch nie getragen.“
+- Outfit per Zufall nach Art zusammenstellen – ein schon getragenes Outfit darf wieder vorkommen und zeigt, wann es zuletzt getragen wurde
+- Vorschlag ansehen: die Teile mit Fotos und der Satz „Heute: … So hast du das noch nie getragen.“ (bei einem schon getragenen Outfit stattdessen „Zuletzt getragen am …“)
 - „Ziehe ich an“ tippen
 
 **Später:** Outfit gut auswählen – von Hand oder per KI nach gewünschtem Stil oder Anlass (Slice 2); Wochenplan / Outfitkalender (Slice 2). Bewusst nicht: Online-Shop.
