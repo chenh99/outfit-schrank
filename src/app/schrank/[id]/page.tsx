@@ -34,7 +34,7 @@ export default async function TeilPage({ params }: PageProps<"/schrank/[id]">) {
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-rand pb-6 pt-2">
       <Link href="/schrank" className="-ml-1 inline-flex min-h-11 items-center gap-1 self-start text-label text-navy">
         <ArrowLeft size={16} aria-hidden="true" />
-        Zum Schrank
+        Zu meinen Pieces
       </Link>
       <article className="flex flex-col items-center">
         <div className="relative mt-2 aspect-[4/5] w-40 bg-weiss">

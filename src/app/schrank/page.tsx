@@ -6,7 +6,7 @@ import Farbpunkt from "@/components/Farbpunkt";
 import ZurueckLink from "@/components/ZurueckLink";
 import { BEISPIELE, artVonFeld, fotoUrl, ladeTeile } from "@/lib/schrank";
 
-export const metadata: Metadata = { title: "Schrank" };
+export const metadata: Metadata = { title: "Meine Pieces" };
 
 export default async function SchrankPage() {
   // Der Schrank ändert sich mit jedem Hochladen – immer frisch laden.
@@ -23,16 +23,16 @@ export default async function SchrankPage() {
       <h1 className="font-serif text-unterueberschrift text-navy">3×3×3</h1>
       <p className="mt-1 text-label text-navy">
         {anzahl} von 9
-        {anzahl === 0 && !error && <span> · Dein Schrank ist noch leer. Wähle ein Foto.</span>}
+        {anzahl === 0 && !error && <span> · Du hast noch keine Pieces. Wähle ein Foto.</span>}
       </p>
 
       {error ? (
         <p role="alert" className="mt-6 text-body text-navy">
-          Dein Schrank konnte gerade nicht geladen werden. Lade die Seite bitte neu.
+          Deine Pieces konnten gerade nicht geladen werden. Lade die Seite bitte neu.
         </p>
       ) : (
         <>
-          <ul className="mt-4 grid grid-cols-3 border-l border-t border-linie" aria-label="Schrank, 3 mal 3 Felder">
+          <ul className="mt-4 grid grid-cols-3 border-l border-t border-linie" aria-label="Meine Pieces, 3 mal 3 Felder">
             {Array.from({ length: 9 }, (_, i) => i + 1).map((feld) => {
               const teil = nachFeld.get(feld);
               const art = artVonFeld(feld);

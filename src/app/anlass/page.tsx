@@ -15,13 +15,13 @@ export default async function AnlassPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-rand pb-6">
-      <ZurueckLink href="/schrank" />
+      <ZurueckLink href="/" />
       {/* Vorlage: Block „NACH ANLASS“ im mobilen Menü (Figma Archive Studio) */}
       <h1 className="text-label uppercase tracking-[0.12em] text-navy">Nach Anlass</h1>
 
       {error && (
         <p role="alert" className="mt-4 text-body text-navy">
-          Dein Schrank konnte gerade nicht geladen werden. Lade die Seite bitte neu.
+          Deine Pieces konnten gerade nicht geladen werden. Lade die Seite bitte neu.
         </p>
       )}
 
@@ -56,6 +56,15 @@ export default async function AnlassPage() {
           </li>
         ))}
       </ul>
+      {/* Ein Anlass ist freiwillig: ohne Wahl geht es direkt zum Outfit des Tages. */}
+      {!leer && !error && (
+        <Link
+          href="/look"
+          className="mt-3 flex h-knopf min-h-11 items-center justify-center rounded-ecke border border-navy px-6 text-body text-navy"
+        >
+          Überspringen
+        </Link>
+      )}
     </main>
   );
 }
