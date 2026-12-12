@@ -1,11 +1,11 @@
 export default function Home() {
   return (
     <main id="start" className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-rand py-10">
-      <h1 className="font-serif text-hauptueberschrift text-navy">
+      <h1 className="font-serif text-hauptueberschrift uppercase text-navy">
         Less pieces. <em className="italic">More looks.</em>
       </h1>
       <p className="mt-4 max-w-xl text-body text-navy">
-        Deine Capsule aus 16 eigenen Teilen – zehn Looks für zehn Tage.
+        Deine Capsule aus 10 eigenen Teilen – 25{" "}Looks.
       </p>
       <a
         href="#start"
