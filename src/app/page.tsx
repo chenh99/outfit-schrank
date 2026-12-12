@@ -7,7 +7,7 @@ const TEILE = 9;
 const TAGE = 27;
 
 const SCHRITTE = [
-  { titel: "Teile fotografieren", text: "Lade Fotos deiner Lieblingsteile hoch und gib jedem Art und Kurznamen." },
+  { titel: "Teile fotografieren", text: "Lade Fotos deiner Lieblingsteile hoch. Die KI erkennt Art und Farbe." },
   { titel: "Capsule zusammenstellen", text: "3 Oberteile, 3 Layer, 3 Unterteile, die alle zueinander passen." },
   { titel: "Jeden Tag ein Look", text: "Aus deinen 9 Teilen werden 27 Looks, und kein Look kommt doppelt." },
 ];
