@@ -36,7 +36,7 @@ export default async function Home() {
         <HeroRaster />
       </div>
 
-      <div className="mx-auto flex w-full max-w-5xl flex-col px-rand pb-6 pt-5">
+      <div className="mx-auto flex w-full max-w-md flex-col px-rand pb-8 pt-5">
         <h1 className="font-serif text-hauptueberschrift text-navy">
           One capsule.
           <br />
@@ -55,7 +55,7 @@ export default async function Home() {
             </p>
             <Link
               href={voll ? "/look" : "/schrank/hochladen"}
-              className="mt-4 inline-flex h-knopf min-h-11 items-center justify-center self-start rounded-ecke bg-navy px-6 text-body text-weiss"
+              className="mt-4 flex h-knopf min-h-11 items-center justify-center rounded-ecke bg-navy px-6 text-body text-weiss"
             >
               {voll ? "Look des Tages" : "Teile hochladen"}
             </Link>
@@ -64,7 +64,7 @@ export default async function Home() {
         {/* In den Schrank kommt man immer – auch wenn er voll ist oder nicht geladen werden konnte. */}
         <Link
           href="/schrank"
-          className="mt-3 inline-flex h-knopf min-h-11 items-center justify-center self-start rounded-ecke border border-navy px-6 text-body text-navy"
+          className="mt-3 flex h-knopf min-h-11 items-center justify-center rounded-ecke border border-navy px-6 text-body text-navy"
         >
           Mein Schrank
         </Link>
@@ -72,7 +72,7 @@ export default async function Home() {
 
       {/* Vorlage: Block „So funktioniert’s“ (Entwurf des Product Owners), Texte passend zu Slice 1 */}
       <section aria-labelledby="so-gehts" className="bg-linie/40">
-        <div className="mx-auto flex w-full max-w-5xl flex-col px-rand py-8">
+        <div className="mx-auto flex w-full max-w-md flex-col px-rand py-8">
           <h2 id="so-gehts" className="font-serif text-unterueberschrift text-navy">
             So funktioniert’s
           </h2>
