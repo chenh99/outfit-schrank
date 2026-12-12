@@ -15,6 +15,13 @@
   --marine: #1b2236;
   --weiss: #ffffff;
 
+  /* Farbpunkte an den Teilen im Schrank (INN-5); „andere Farbe“ nutzt --greige */
+  --punkt-weiss: #ffffff;
+  --punkt-schwarz: #1a1a1a;
+  --punkt-grau: #8a8a8a;
+  --punkt-beige: #d8c8ac;
+  --punkt-blau: #3a5a9a;
+
   /* Rollen */
   --background: var(--ivory);
   --foreground: var(--navy);
@@ -31,6 +38,11 @@
   --color-indigo: var(--indigo);
   --color-marine: var(--marine);
   --color-weiss: var(--weiss);
+  --color-punkt-weiss: var(--punkt-weiss);
+  --color-punkt-schwarz: var(--punkt-schwarz);
+  --color-punkt-grau: var(--punkt-grau);
+  --color-punkt-beige: var(--punkt-beige);
+  --color-punkt-blau: var(--punkt-blau);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
