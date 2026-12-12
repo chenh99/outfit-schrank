@@ -22,7 +22,7 @@ export default async function Home() {
   return (
     <main id="start" className="flex w-full flex-1 flex-col">
       <p className="flex h-streifen items-center justify-center bg-sky text-[11px] uppercase tracking-[0.12em] text-navy">
-        Curated · Minimalistic · Effortless
+        Outfit-Planner
       </p>
 
       {/* Klein genug, dass am Handy (375 × 667) Überschrift und „Look des Tages“ ohne Scrollen sichtbar sind. */}

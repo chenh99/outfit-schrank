@@ -1,4 +1,3 @@
-import { Check } from "lucide-react";
 import { BEISPIELE, artVonFeld } from "@/lib/schrank";
 
 // Gezeichnete Silhouetten je Feld (keine Fotos) – Farben nur aus den Tokens.
@@ -15,31 +14,20 @@ const SILHOUETTE: Record<number, { pfad: string; farbe: string; linie?: string }
   9: { pfad: "M11 5h10l4 22H7Z", farbe: "fill-greige" }, // Rock
 };
 
-// Ein Beispiel-Look: aus jeder Zeile ein Teil.
-const LOOK = [2, 6, 7];
-
 // Erklärbild der Startseite: das 3×3-Raster mit Silhouetten – bleibt gleich, auch wenn der Schrank voll ist.
 export default function HeroRaster() {
   return (
     <ul
       className="mx-auto grid w-[252px] grid-cols-3 gap-1.5"
-      aria-label={`3 Oberteile, 3 Layer, 3 Unterteile im Raster 3 mal 3. Ein Look aus jeder Zeile, zum Beispiel ${LOOK.map((f) => BEISPIELE[f]).join(", ")}.`}
+      aria-label="3 Oberteile, 3 Layer, 3 Unterteile im Raster 3 mal 3"
     >
       {Array.from({ length: 9 }, (_, i) => i + 1).map((feld) => {
-        const im = LOOK.includes(feld);
         const s = SILHOUETTE[feld];
         return (
           <li
             key={feld}
-            className={`relative flex aspect-square flex-col items-center justify-center px-1 text-center ${
-              im ? "border-2 border-navy bg-sky" : "border border-linie bg-weiss"
-            }`}
+            className="flex aspect-square flex-col items-center justify-center border border-linie bg-weiss px-1 text-center"
           >
-            {im && (
-              <span className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-navy text-weiss">
-                <Check size={12} strokeWidth={3} aria-hidden="true" />
-              </span>
-            )}
             <svg viewBox="0 0 32 32" className="size-8" aria-hidden="true">
               <path d={s.pfad} className={`${s.farbe} ${UMRISS}`} strokeWidth={1.2} strokeLinejoin="round" />
               {s.linie && <path d={s.linie} className={`fill-none ${s.farbe === "fill-navy" ? "stroke-weiss" : "stroke-navy"}`} strokeWidth={1.2} />}
