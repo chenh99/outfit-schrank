@@ -6,3 +6,7 @@
 - 2026-10-08 — Stack: Next.js + Tailwind + Supabase + Vercel — Kursvorgabe
 - 2026-10-08 — Sprache der Oberfläche: Deutsch — Zielgruppe NDU-Studierende
 - 2026-12-12 — Issues liegen in Linear, Team INN, Projekt Produkt 3 · Outfit aus dem eigenen Schrank; es gilt docs/INNOLAB.md — Innolab-Regeln
+- 2026-12-12 — Technik Slice 1: kein externer Dienst über Next.js, Supabase und Vercel hinaus — kein Issue (INN-4 bis INN-8) braucht mehr
+- 2026-12-12 — Fotos im Dateispeicher von Supabase; Art, Kurzname und getragene Outfits in der Supabase-Datenbank — gehört zum festen Stack
+- 2026-12-12 — Outfit-Zufall nach Art rechnet die App selbst, keine KI — Slice 1 laut Produkt-Brief (KI kommt in Slice 2)
+- 2026-12-12 — Schon getragene Outfits dürfen wieder vorgeschlagen werden und zeigen, wann sie zuletzt getragen wurden — Entscheidung der Product Ownerin/des Product Owners am 12.12.2026
