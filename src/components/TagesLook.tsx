@@ -134,10 +134,15 @@ export default function TagesLook({
             </button>
           </div>
         ) : heuteGetragen ? (
-          <p className="flex items-center gap-3 bg-sky p-4 text-label uppercase tracking-[0.08em] text-navy">
-            <Check aria-hidden className="size-5 shrink-0" strokeWidth={1.75} />
-            Heute getragen – das nächste Outfit kommt morgen.
-          </p>
+          <div className="flex items-center gap-4 border-y border-linie py-4">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-navy text-weiss">
+              <Check aria-hidden className="size-5" strokeWidth={2} />
+            </span>
+            <div>
+              <p className="font-serif text-title text-navy">Heute getragen</p>
+              <p className="text-body text-navy">Viel Erfolg heute! Morgen wartet dein nächstes Outfit.</p>
+            </div>
+          </div>
         ) : (
           <button
             type="button"
