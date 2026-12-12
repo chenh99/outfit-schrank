@@ -1,8 +1,20 @@
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-12">
-      <h1 className="mb-4 text-4xl font-bold leading-tight sm:text-5xl">Outfit aus dem eigenen Schrank</h1>
-      <p className="max-w-xl text-lg text-muted">Hier entsteht Outfit aus dem eigenen Schrank.</p>
+    <main id="start" className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-rand py-10">
+      <h1 className="font-serif text-hauptueberschrift uppercase text-navy">
+        Less pieces.
+        <br />
+        <em className="italic">More looks.</em>
+      </h1>
+      <p className="mt-4 max-w-xl text-body text-navy">
+        Deine Capsule aus 10 eigenen Teilen – 25{" "}Looks.
+      </p>
+      <a
+        href="#start"
+        className="mt-6 inline-flex h-knopf min-h-11 items-center justify-center self-start rounded-ecke bg-navy px-6 text-label text-weiss"
+      >
+        Fotos hochladen
+      </a>
     </main>
   );
 }

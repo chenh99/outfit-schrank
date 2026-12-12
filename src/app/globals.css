@@ -1,35 +1,77 @@
 @import "tailwindcss";
 
+/* Design-Tokens aus Figma „Archive Studio“ (Seite Style, Startseite mobil) – siehe INN-10.
+   Farben nur hier als Wert; Komponenten nutzen die Tailwind-Namen (z. B. bg-ivory, text-navy). */
 :root {
-  --background: #fafaf7;
-  --foreground: #16161a;
-  --accent: #d6401f;
-  --accent-soft: #fde8e3;
-  --muted: #6b6b76;
-  --card: #ffffff;
-  --border: #e6e4de;
+  /* Farben */
+  --ivory: #f5f3ee;
+  --navy: #2e3856;
+  --greige: #b0ada5;
+  --linie: #cdccc7;
+  --sky: #ccd5ea;
+  --kobalt: #2f56da;
+  --himmelblau: #7ea6e4;
+  --indigo: #303d7c;
+  --marine: #1b2236;
+  --weiss: #ffffff;
+
+  /* Rollen */
+  --background: var(--ivory);
+  --foreground: var(--navy);
 }
 
 @theme inline {
+  --color-ivory: var(--ivory);
+  --color-navy: var(--navy);
+  --color-greige: var(--greige);
+  --color-linie: var(--linie);
+  --color-sky: var(--sky);
+  --color-kobalt: var(--kobalt);
+  --color-himmelblau: var(--himmelblau);
+  --color-indigo: var(--indigo);
+  --color-marine: var(--marine);
+  --color-weiss: var(--weiss);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-muted: var(--muted);
-  --color-card: var(--card);
-  --color-border: var(--border);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Schriften (geladen in src/app/layout.tsx) */
+  --font-serif: var(--font-dm-serif-display), Georgia, serif;
+  --font-sans: var(--font-albert-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Schriftgrößen mit Zeilenhöhe */
+  --text-hauptueberschrift: 39px;
+  --text-hauptueberschrift--line-height: 1.1;
+  --text-unterueberschrift: 29px;
+  --text-unterueberschrift--line-height: 1.1;
+  --text-title: 22px;
+  --text-title--line-height: 1.3;
+  --text-body: 16px;
+  --text-body--line-height: 1.65;
+  --text-label: 14px;
+  --text-label--line-height: 1.4;
+
+  /* Maße und Abstände */
+  --spacing-kopfzeile: 56px;
+  --spacing-streifen: 28px;
+  --spacing-knopf: 48px;
+  --spacing-rand: 16px;
+  --spacing-kachel-abstand: 10px;
+
+  /* Ecken: eckig wie in den Screens */
+  --radius-ecke: 0px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
 }
 
 /* Sichtbarer Rahmen für alle, die mit der Tastatur navigieren. Nicht entfernen, nur ersetzen. */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--kobalt);
   outline-offset: 2px;
 }
 
