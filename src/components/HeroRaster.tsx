@@ -18,7 +18,7 @@ const SILHOUETTE: Record<number, { pfad: string; farbe: string; linie?: string }
 export default function HeroRaster() {
   return (
     <ul
-      className="mx-auto grid w-[252px] grid-cols-3 gap-1.5"
+      className="grid w-full grid-cols-3 gap-1.5"
       aria-label="3 Oberteile, 3 Layer, 3 Unterteile im Raster 3 mal 3"
     >
       {Array.from({ length: 9 }, (_, i) => i + 1).map((feld) => {
@@ -26,7 +26,7 @@ export default function HeroRaster() {
         return (
           <li
             key={feld}
-            className="flex aspect-square flex-col items-center justify-center border border-linie bg-weiss px-1 text-center"
+            className="flex aspect-[6/5] flex-col items-center justify-center border border-linie bg-weiss px-1 text-center"
           >
             <svg viewBox="0 0 32 32" className="size-8" aria-hidden="true">
               <path d={s.pfad} className={`${s.farbe} ${UMRISS}`} strokeWidth={1.2} strokeLinejoin="round" />

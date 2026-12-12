@@ -32,7 +32,7 @@ export default async function Home() {
       </p>
 
       {/* Klein genug, dass am Handy (375 × 667) Überschrift und „Look des Tages“ ohne Scrollen sichtbar sind. */}
-      <div className="w-full pt-5">
+      <div className="mx-auto w-full max-w-md px-rand pt-5">
         <HeroRaster />
       </div>
 
