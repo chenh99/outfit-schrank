@@ -6,6 +6,12 @@ import { ladeFortschritt, ladeTeile } from "@/lib/schrank";
 const TEILE = 9;
 const TAGE = 27;
 
+const SCHRITTE = [
+  { titel: "Teile fotografieren", text: "Lade Fotos deiner Lieblingsteile hoch und gib jedem Art und Kurznamen." },
+  { titel: "Capsule zusammenstellen", text: "3 Oberteile, 3 Layer, 3 Unterteile, die alle zueinander passen." },
+  { titel: "Jeden Tag ein Look", text: "Aus deinen 9 Teilen werden 27 Looks, und kein Look kommt doppelt." },
+];
+
 export default async function Home() {
   // Schrank und Fortschritt ändern sich mit jedem Hochladen und „Ziehe ich an“ – immer frisch laden.
   await connection();
@@ -63,6 +69,37 @@ export default async function Home() {
           Mein Schrank
         </Link>
       </div>
+
+      {/* Vorlage: Block „So funktioniert’s“ (Entwurf des Product Owners), Texte passend zu Slice 1 */}
+      <section aria-labelledby="so-gehts" className="bg-linie/40">
+        <div className="mx-auto flex w-full max-w-5xl flex-col px-rand py-8">
+          <h2 id="so-gehts" className="font-serif text-unterueberschrift text-navy">
+            So funktioniert’s
+          </h2>
+          <ol className="mt-5 flex flex-col gap-5">
+            {SCHRITTE.map((schritt, i) => (
+              <li key={schritt.titel} className="flex gap-4">
+                <span
+                  className="flex size-10 shrink-0 items-center justify-center rounded-full border border-navy text-body text-navy"
+                  aria-hidden="true"
+                >
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="text-body font-semibold text-navy">{schritt.titel}</h3>
+                  <p className="text-label text-navy">{schritt.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <Link
+            href="/schrank"
+            className="mt-6 flex h-knopf min-h-11 items-center justify-center rounded-ecke bg-navy px-6 text-body text-weiss"
+          >
+            Capsule zusammenstellen
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }
