@@ -81,10 +81,10 @@ export default async function SchrankPage() {
         Foto wählen
       </Link>
       <Link
-        href="/look"
+        href="/anlass"
         className="mt-3 flex h-knopf min-h-11 items-center justify-center rounded-ecke border border-navy px-6 text-body text-navy"
       >
-        Look des Tages
+        Weiter zum Anlass
       </Link>
     </main>
   );

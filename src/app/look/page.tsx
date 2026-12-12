@@ -4,6 +4,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { ARTEN, FELDER, fotoUrl, ladeFortschritt, ladeTeile, type Art, type Teil } from "@/lib/schrank";
 import { lookNummer } from "@/lib/looks";
+import { anlassText, anlassVon } from "@/lib/anlaesse";
 import TagesLook from "@/components/TagesLook";
 
 export const metadata: Metadata = { title: "Look des Tages" };
@@ -33,9 +34,10 @@ function ZumHochladen({ satz }: { satz: string }) {
   );
 }
 
-export default async function LookPage() {
+export default async function LookPage({ searchParams }: PageProps<"/look">) {
   // Schrank und Fortschritt ändern sich mit jedem Hochladen und „Ziehe ich an“ – immer frisch laden.
   await connection();
+  const anlass = anlassVon((await searchParams).anlass);
   const [{ data: teile, error }, { count: getragen, error: fortschrittFehler }] = await Promise.all([
     ladeTeile(),
     ladeFortschritt(),
@@ -70,6 +72,12 @@ export default async function LookPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-rand pb-6 pt-4">
+      {anlass && (
+        <p className="mb-4 border-b border-linie pb-3 text-label uppercase tracking-[0.12em] text-navy">
+          <span className="sr-only">Anlass: </span>
+          {anlassText(anlass)}
+        </p>
+      )}
       {/* key: Lädt die Seite mit neuem Stand (z. B. nach „Neue Runde starten“), beginnt der Baustein frisch. */}
       <TagesLook key={anzahl} getragen={anzahl}>
         <h1 className="mt-4 font-serif text-unterueberschrift text-navy">
