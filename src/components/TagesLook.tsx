@@ -52,7 +52,7 @@ export default function TagesLook({
       // 23505: Heute ist schon ein Look eingetragen, z. B. auf einem anderen Handy.
       setFehler(
         error.code === "23505"
-          ? "Heute ist schon ein Look getragen. Der nächste kommt morgen."
+          ? "Heute ist schon ein Outfit getragen. Das nächste kommt morgen."
           : "Das hat nicht geklappt. Lade die Seite bitte neu und versuch es noch einmal.",
       );
       setStatus("offen");
@@ -99,7 +99,7 @@ export default function TagesLook({
         {geschafft ? (
           <div className="bg-sky p-4">
             <h2 className="font-serif text-unterueberschrift text-navy">
-              27 Tage, 27 Looks – aus deinen 9 Teilen.
+              27 Tage, 27 Outfits – aus deinen 9 Teilen.
             </h2>
             <button
               type="button"
@@ -113,7 +113,7 @@ export default function TagesLook({
         ) : heuteGetragen ? (
           <p className="flex items-center gap-3 bg-sky p-4 text-label uppercase tracking-[0.08em] text-navy">
             <Check aria-hidden className="size-5 shrink-0" strokeWidth={1.75} />
-            Heute getragen – der nächste Look kommt morgen.
+            Heute getragen – das nächste Outfit kommt morgen.
           </p>
         ) : (
           <button
@@ -129,7 +129,7 @@ export default function TagesLook({
 
       <section ref={runde} aria-label="Deine Runde" className="mt-8 border-t border-linie pt-4">
         <p className="text-label uppercase tracking-[0.12em] text-navy">
-          {getragen} von {TAGE} Looks getragen
+          {getragen} von {TAGE} Outfits getragen
         </p>
         <Kalender
           getragen={eintraege.map((e) => e.datum)}
@@ -145,7 +145,7 @@ export default function TagesLook({
               </h2>
               <DreiTeile
                 look={looks[gewaehlterTag.tag - 1]}
-                label={`Dein Look vom ${tagName(gewaehlt)}`}
+                label={`Dein Outfit vom ${tagName(gewaehlt)}`}
               />
             </div>
           )}

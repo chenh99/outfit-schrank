@@ -9,7 +9,7 @@ import TagesLook from "@/components/TagesLook";
 import DreiTeile from "@/components/DreiTeile";
 import ZurueckLink from "@/components/ZurueckLink";
 
-export const metadata: Metadata = { title: "Look des Tages" };
+export const metadata: Metadata = { title: "Outfit des Tages" };
 
 // „Noch 3 Teile bis zu deinen 27 Looks: 2 × Layer, 1 × Oberteil.“ – die meisten fehlenden zuerst
 function fehltSatz(fehlt: { art: Art; anzahl: number }[]) {
@@ -19,7 +19,7 @@ function fehltSatz(fehlt: { art: Art; anzahl: number }[]) {
     .sort((a, b) => b.anzahl - a.anzahl)
     .map((f) => `${f.anzahl} × ${f.art}`)
     .join(", ");
-  return `Noch ${summe} ${summe === 1 ? "Teil" : "Teile"} bis zu deinen 27 Looks: ${liste}.`;
+  return `Noch ${summe} ${summe === 1 ? "Teil" : "Teile"} bis zu deinen 27 Outfits: ${liste}.`;
 }
 
 function ZumHochladen({ satz }: { satz: string }) {
@@ -51,9 +51,9 @@ export default async function LookPage({ searchParams }: PageProps<"/look">) {
     return (
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-rand pb-6">
         {zurueck}
-        <h1 className="font-serif text-unterueberschrift text-navy">Look des Tages</h1>
+        <h1 className="font-serif text-unterueberschrift text-navy">Outfit des Tages</h1>
         <p role="alert" className="mt-4 text-body text-navy">
-          Dein Schrank konnte gerade nicht geladen werden. Lade die Seite bitte neu.
+          Deine Pieces konnten gerade nicht geladen werden. Lade die Seite bitte neu.
         </p>
       </main>
     );
@@ -94,7 +94,7 @@ export default async function LookPage({ searchParams }: PageProps<"/look">) {
           Heute: {look.oberteil.kurzname}, {look.layer.kurzname}, {look.unterteil.kurzname}. So hast du das
           noch nie getragen.
         </h1>
-        <DreiTeile look={look} label="Dein Look aus drei Teilen" preload />
+        <DreiTeile look={look} label="Dein Outfit aus drei Teilen" preload />
       </TagesLook>
     </main>
   );

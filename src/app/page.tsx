@@ -1,29 +1,23 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import HeroRaster from "@/components/HeroRaster";
-import { ladeFortschritt, ladeTeile } from "@/lib/schrank";
+import { ladeTeile } from "@/lib/schrank";
 
 const TEILE = 9;
-const TAGE = 27;
 
 const SCHRITTE = [
   { titel: "Teile fotografieren", text: "Lade Fotos deiner Lieblingsteile hoch. Die KI erkennt Art und Farbe." },
   { titel: "Capsule zusammenstellen", text: "3 Oberteile, 3 Layer, 3 Unterteile, die alle zueinander passen." },
-  { titel: "Jeden Tag ein Look", text: "Aus deinen 9 Teilen werden 27 Looks, und kein Look kommt doppelt." },
+  { titel: "Jeden Tag ein Outfit", text: "Aus deinen 9 Teilen werden 27 Outfits, und kein Outfit kommt doppelt." },
 ];
 
 export default async function Home() {
-  // Schrank und Fortschritt ändern sich mit jedem Hochladen und „Ziehe ich an“ – immer frisch laden.
+  // Die Teile ändern sich mit jedem Hochladen – immer frisch laden.
   await connection();
-  const [{ data: teile, error }, { count: getragen, error: fortschrittFehler }] = await Promise.all([
-    ladeTeile(),
-    ladeFortschritt(),
-  ]);
+  const { data: teile, error } = await ladeTeile();
 
   const anzahl = teile?.length ?? 0;
   const voll = anzahl >= TEILE;
-  // Wie auf /look: der nächste offene Tag, nach 27 getragenen bleibt Tag 27 stehen.
-  const tag = Math.min((getragen ?? 0) + 1, TAGE);
 
   return (
     <main id="start" className="flex w-full flex-1 flex-col">
@@ -31,7 +25,7 @@ export default async function Home() {
         Outfit-Planner
       </p>
 
-      {/* Klein genug, dass am Handy (375 × 667) Überschrift und „Look des Tages“ ohne Scrollen sichtbar sind. */}
+      {/* Klein genug, dass am Handy (375 × 667) Überschrift und „Outfit des Tages“ ohne Scrollen sichtbar sind. */}
       <div className="mx-auto w-full max-w-md px-rand pt-5">
         <HeroRaster />
       </div>
@@ -42,31 +36,38 @@ export default async function Home() {
           <br />
           <em className="italic">Countless looks.</em>
         </h1>
-        <p className="mt-3 max-w-xl text-body text-navy">Neun Teile, 27 Tage, 27 verschiedene Looks.</p>
+        <p className="mt-3 max-w-xl text-body text-navy">
+          3 × 3 × 3 = 27 Outfits
+          <br />
+          Neun Teile – 27 verschiedene Outfits
+        </p>
 
-        {error || fortschrittFehler ? (
+        {error ? (
           <p role="alert" className="mt-4 text-body text-navy">
-            Dein Schrank konnte gerade nicht geladen werden. Lade die Seite bitte neu.
+            Deine Pieces konnten gerade nicht geladen werden. Lade die Seite bitte neu.
           </p>
         ) : (
           <>
-            <p className="mt-4 text-label uppercase tracking-[0.12em] text-navy">
-              {voll ? `Tag ${tag} von ${TAGE}` : `${anzahl} von ${TEILE} Teilen`}
-            </p>
+            {/* „Tag … von 27“ entfällt seit INN-34 – den Fortschritt zeigt der Kalender auf „Outfit des Tages“. */}
+            {!voll && (
+              <p className="mt-4 text-label uppercase tracking-[0.12em] text-navy">
+                {anzahl} von {TEILE} Teilen
+              </p>
+            )}
             <Link
               href={voll ? "/look" : "/schrank/hochladen"}
               className="mt-4 flex h-knopf min-h-11 items-center justify-center rounded-ecke bg-navy px-6 text-body text-weiss"
             >
-              {voll ? "Look des Tages" : "Teile hochladen"}
+              {voll ? "Outfit des Tages" : "Teile hochladen"}
             </Link>
           </>
         )}
-        {/* In den Schrank kommt man immer – auch wenn er voll ist oder nicht geladen werden konnte. */}
+        {/* Zu „Meine Pieces“ kommt man immer – auch wenn er voll ist oder nicht geladen werden konnte. */}
         <Link
           href="/schrank"
           className="mt-3 flex h-knopf min-h-11 items-center justify-center rounded-ecke border border-navy px-6 text-body text-navy"
         >
-          Mein Schrank
+          Meine Pieces
         </Link>
       </div>
 

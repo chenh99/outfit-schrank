@@ -70,7 +70,7 @@ export default function Kalender({
       </div>
 
       <table className="mt-1 w-full table-fixed border-collapse text-center">
-        <caption className="sr-only">Getragene Looks im {titel}</caption>
+        <caption className="sr-only">Getragene Outfits im {titel}</caption>
         <thead>
           <tr>
             {WOCHENTAGE.map((w) => (
@@ -105,7 +105,7 @@ export default function Kalender({
                         onClick={() => onWaehlen(istGewaehlt ? null : datum)}
                         aria-pressed={istGewaehlt}
                         aria-current={istHeute ? "date" : undefined}
-                        aria-label={`${tag}., getragen${istHeute ? ", heute" : ""} – Look ansehen`}
+                        aria-label={`${tag}., getragen${istHeute ? ", heute" : ""} – Outfit ansehen`}
                         className={kreis}
                       >
                         {tag}

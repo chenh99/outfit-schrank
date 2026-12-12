@@ -21,7 +21,7 @@ export default async function AnlassPage() {
 
       {error && (
         <p role="alert" className="mt-4 text-body text-navy">
-          Dein Schrank konnte gerade nicht geladen werden. Lade die Seite bitte neu.
+          Deine Pieces konnten gerade nicht geladen werden. Lade die Seite bitte neu.
         </p>
       )}
 

@@ -70,11 +70,6 @@ export async function ladeTeile() {
     .returns<Teil[]>();
 }
 
-// Wie viele Tage der Runde schon getragen sind (0 bis 27) – INN-8.
-export async function ladeFortschritt() {
-  return supabase.from("getragen").select("tag", { count: "exact", head: true });
-}
-
 // Die getragenen Tage der Runde mit Zeitpunkt – INN-8, Kalender INN-34.
 export async function ladeGetragen() {
   return supabase

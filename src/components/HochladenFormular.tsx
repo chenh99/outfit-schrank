@@ -107,7 +107,7 @@ export default function HochladenFormular() {
       }
 
       const { count } = await supabase.from("teile").select("id", { count: "exact", head: true });
-      setErfolg(`„${name}“ liegt im Schrank (${count ?? "?"} von 9).`);
+      setErfolg(`„${name}“ ist jetzt bei deinen Pieces (${count ?? "?"} von 9).`);
       zuruecksetzen();
     } catch {
       setFehler({ allgemein: "Das Teil konnte nicht gespeichert werden. Versuch es bitte noch einmal." });
@@ -241,7 +241,7 @@ export default function HochladenFormular() {
         <p role="status" className="mt-4 text-body text-navy">
           {erfolg}{" "}
           <Link href="/schrank" className="underline">
-            Zum Schrank
+            Zu meinen Pieces
           </Link>
         </p>
       )}
