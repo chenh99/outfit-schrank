@@ -42,10 +42,19 @@ export default function TagesLook({
   const getragen = eintraege.length;
   const geschafft = getragen >= TAGE;
   const heuteGetragen = eintraege.some((e) => e.datum === heute);
-  const gewaehlterTag = eintraege.find((e) => e.datum === gewaehlt);
+  const frueher = eintraege.filter((e) => e.datum !== heute).toReversed();
   // Outfits, die in dieser Runde noch nicht getragen sind – außer dem, das gerade gezeigt wird.
   const andere = looks.map((_, n) => n).filter((n) => n !== aktuell && !eintraege.some((e) => e.look === n));
   const look = looks[aktuell];
+
+  // Tipp auf einen Tag im Kalender: heute → nach oben zum Outfit von heute, sonst zum Eintrag unter „Bisher getragen“.
+  function zeigeTag(datum: Datum | null) {
+    setGewaehlt(datum);
+    if (!datum) return;
+    const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ziel = datum === heute ? document.querySelector("main h1") : document.getElementById(`tag-${datum}`);
+    ziel?.scrollIntoView({ block: "start", behavior: ruhig ? "auto" : "smooth" });
+  }
 
   function anderesOutfit() {
     setAktuell(andere[Math.floor(Math.random() * andere.length)]);
@@ -160,21 +169,33 @@ export default function TagesLook({
           getragen={eintraege.map((e) => e.datum)}
           heute={heute}
           gewaehlt={gewaehlt}
-          onWaehlen={setGewaehlt}
+          onWaehlen={zeigeTag}
         />
-        <div aria-live="polite">
-          {gewaehlt && gewaehlterTag && (
-            <div className="mt-4">
-              <h2 className="text-label uppercase tracking-[0.12em] text-navy">
-                Am {tagName(gewaehlt)} getragen
-              </h2>
-              <DreiTeile
-                look={looks[gewaehlterTag.look]}
-                label={`Dein Outfit vom ${tagName(gewaehlt)}`}
-              />
-            </div>
-          )}
-        </div>
+      </section>
+
+      {/* Alle Tage vor heute mit ihrem Outfit, der neueste oben. Ein Tipp im Kalender springt zum Eintrag. */}
+      <section aria-labelledby="bisher" className="mt-8 border-t border-linie pt-4">
+        <h2 id="bisher" className="text-label uppercase tracking-[0.12em] text-navy">
+          Bisher getragen
+        </h2>
+        {frueher.length === 0 ? (
+          <p className="mt-3 text-body text-navy">
+            Hier siehst du ab morgen jeden Tag, den du schon getragen hast.
+          </p>
+        ) : (
+          <ul className="mt-2 flex flex-col">
+            {frueher.map((e) => (
+              <li
+                key={e.datum}
+                id={`tag-${e.datum}`}
+                className={`scroll-mt-4 border-b border-linie py-4 ${e.datum === gewaehlt ? "bg-sky -mx-rand px-rand" : ""}`}
+              >
+                <h3 className="text-body font-semibold text-navy">{tagName(e.datum)}</h3>
+                <DreiTeile look={looks[e.look]} label={`Dein Outfit vom ${tagName(e.datum)}`} />
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </>
   );
