@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
-import { ARTEN, FELDER, fotoUrl, ladeFortschritt, ladeTeile, type Art, type Teil } from "@/lib/schrank";
-import { lookNummer } from "@/lib/looks";
+import { ARTEN, FELDER, ladeGetragen, ladeTeile, type Art, type Teil } from "@/lib/schrank";
+import { alleLooks } from "@/lib/looks";
+import { berlinDatum } from "@/lib/datum";
 import { anlassText, anlassVon } from "@/lib/anlaesse";
 import TagesLook from "@/components/TagesLook";
+import DreiTeile from "@/components/DreiTeile";
 import ZurueckLink from "@/components/ZurueckLink";
 
 export const metadata: Metadata = { title: "Look des Tages" };
@@ -39,9 +40,9 @@ export default async function LookPage({ searchParams }: PageProps<"/look">) {
   // Schrank und Fortschritt ändern sich mit jedem Hochladen und „Ziehe ich an“ – immer frisch laden.
   await connection();
   const anlass = anlassVon((await searchParams).anlass);
-  const [{ data: teile, error }, { count: getragen, error: fortschrittFehler }] = await Promise.all([
+  const [{ data: teile, error }, { data: getragen, error: fortschrittFehler }] = await Promise.all([
     ladeTeile(),
-    ladeFortschritt(),
+    ladeGetragen(),
   ]);
   // Mit Anlass kam man von „Anlass“, sonst direkt von der Startseite.
   const zurueck = <ZurueckLink href={anlass ? "/anlass" : "/"} />;
@@ -70,10 +71,13 @@ export default async function LookPage({ searchParams }: PageProps<"/look">) {
     );
   }
 
-  // Jedes „Ziehe ich an“ ist ein Tag. Nach 27 Tagen bleibt Look 27 stehen, bis eine neue Runde startet.
-  const anzahl = getragen ?? 0;
-  const look = lookNummer(Math.min(anzahl, 26), nachArt("Oberteil"), nachArt("Layer"), nachArt("Unterteil"));
-  const drei = [look.oberteil, look.layer, look.unterteil];
+  // Jedes „Ziehe ich an“ ist ein Tag, höchstens einer pro Kalendertag. Nach 27 Tagen bleibt Look 27 stehen,
+  // bis eine neue Runde startet. Ist heute schon getragen, zeigt die Seite den Look von heute.
+  const heute = berlinDatum(new Date());
+  const eintraege = (getragen ?? []).map((g) => ({ tag: g.tag, datum: berlinDatum(g.getragen_am) }));
+  const heuteEintrag = eintraege.find((e) => e.datum === heute);
+  const looks = alleLooks(nachArt("Oberteil"), nachArt("Layer"), nachArt("Unterteil"));
+  const look = looks[heuteEintrag ? heuteEintrag.tag - 1 : Math.min(eintraege.length, 26)];
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-rand pb-6">
@@ -84,35 +88,13 @@ export default async function LookPage({ searchParams }: PageProps<"/look">) {
           {anlassText(anlass)}
         </p>
       )}
-      {/* key: Lädt die Seite mit neuem Stand (z. B. nach „Neue Runde starten“), beginnt der Baustein frisch. */}
-      <TagesLook key={anzahl} getragen={anzahl}>
+      {/* key: Lädt die Seite mit neuem Stand (z. B. nach „Neue Runde starten“ oder an einem neuen Tag), beginnt der Baustein frisch. */}
+      <TagesLook key={`${eintraege.length}-${heute}`} eintraege={eintraege} heute={heute} looks={looks}>
         <h1 className="mt-4 font-serif text-unterueberschrift text-navy">
           Heute: {look.oberteil.kurzname}, {look.layer.kurzname}, {look.unterteil.kurzname}. So hast du das
           noch nie getragen.
         </h1>
-        <ul className="mt-4 grid grid-cols-3 gap-kachel-abstand" aria-label="Dein Look aus drei Teilen">
-          {drei.map((teil, i) => (
-            <li key={teil.id}>
-              <article>
-                <div className="relative aspect-[4/5] bg-weiss">
-                  <Image
-                    src={fotoUrl(teil.foto_pfad)}
-                    alt=""
-                    fill
-                    sizes="(max-width: 448px) 33vw, 140px"
-                    preload={i === 0}
-                    loading="eager"
-                    className="object-cover"
-                  />
-                </div>
-                <p className="mt-2 break-words text-label text-navy">
-                  <span className="sr-only">{teil.art}: </span>
-                  {teil.kurzname}
-                </p>
-              </article>
-            </li>
-          ))}
-        </ul>
+        <DreiTeile look={look} label="Dein Look aus drei Teilen" preload />
       </TagesLook>
     </main>
   );

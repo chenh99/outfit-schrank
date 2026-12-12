@@ -74,3 +74,12 @@ export async function ladeTeile() {
 export async function ladeFortschritt() {
   return supabase.from("getragen").select("tag", { count: "exact", head: true });
 }
+
+// Die getragenen Tage der Runde mit Zeitpunkt – INN-8, Kalender INN-34.
+export async function ladeGetragen() {
+  return supabase
+    .from("getragen")
+    .select("tag, getragen_am")
+    .order("tag")
+    .returns<{ tag: number; getragen_am: string }[]>();
+}

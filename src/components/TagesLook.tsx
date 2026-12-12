@@ -4,36 +4,43 @@ import { useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import { tagName, type Datum } from "@/lib/datum";
+import type { Look } from "@/lib/looks";
+import Kalender from "@/components/Kalender";
+import DreiTeile from "@/components/DreiTeile";
 
 const TAGE = 27;
 
-// Ein Kreis: getragen (gefüllt), heute (Ring mit Punkt) oder offen (Linie) – wie „INN-8 · Fortschrittskreis“ in Figma.
-function Kreis({ zustand }: { zustand: "getragen" | "heute" | "offen" }) {
-  if (zustand === "getragen") return <span className="size-5 rounded-full bg-navy" />;
-  if (zustand === "heute")
-    return (
-      <span className="flex size-5 items-center justify-center rounded-full border-2 border-navy">
-        <span className="size-2 rounded-full bg-navy" />
-      </span>
-    );
-  return <span className="size-5 rounded-full border-[1.5px] border-linie" />;
-}
+export type Eintrag = { tag: number; datum: Datum };
 
-type Status = "offen" | "speichert" | "angezogen" | "neustart";
+type Status = "offen" | "speichert" | "neustart";
 
-// Fortschritt über dem Look, darunter der Look selbst (children) und „Ziehe ich an“.
-// Der Tag zählt mit jedem „Ziehe ich an“ weiter, nicht mit dem Kalender.
-export default function TagesLook({ getragen: anfang, children }: { getragen: number; children: ReactNode }) {
+// Der Look von heute (children) mit „Ziehe ich an“, darunter der Fortschritt und der Kalender der Runde.
+// Pro Kalendertag zählt ein Look; das prüft auch die Datenbank (INN-34).
+export default function TagesLook({
+  eintraege: anfang,
+  heute,
+  looks,
+  children,
+}: {
+  eintraege: Eintrag[];
+  heute: Datum;
+  looks: Look[];
+  children: ReactNode;
+}) {
   const router = useRouter();
-  const [getragen, setGetragen] = useState(anfang);
+  const [eintraege, setEintraege] = useState(anfang);
   const [status, setStatus] = useState<Status>("offen");
   const [fehler, setFehler] = useState<string | null>(null);
+  const [gewaehlt, setGewaehlt] = useState<Datum | null>(null);
   // Sperre gegen zweimal schnell tippen – greift schon, bevor der Knopf neu gezeichnet ist.
   const laeuft = useRef(false);
+  const runde = useRef<HTMLElement>(null);
 
+  const getragen = eintraege.length;
   const geschafft = getragen >= TAGE;
-  // Der Tag des offenen Looks: vor dem Tippen der nächste, danach bleibt er stehen.
-  const tag = status === "angezogen" || geschafft ? Math.min(getragen, TAGE) : getragen + 1;
+  const heuteGetragen = eintraege.some((e) => e.datum === heute);
+  const gewaehlterTag = eintraege.find((e) => e.datum === gewaehlt);
 
   async function zieheIchAn() {
     if (laeuft.current) return;
@@ -42,13 +49,22 @@ export default function TagesLook({ getragen: anfang, children }: { getragen: nu
     setFehler(null);
     const { error } = await supabase.from("getragen").insert({ tag: getragen + 1 });
     if (error) {
-      setFehler("Das hat nicht geklappt. Lade die Seite bitte neu und versuch es noch einmal.");
+      // 23505: Heute ist schon ein Look eingetragen, z. B. auf einem anderen Handy.
+      setFehler(
+        error.code === "23505"
+          ? "Heute ist schon ein Look getragen. Der nächste kommt morgen."
+          : "Das hat nicht geklappt. Lade die Seite bitte neu und versuch es noch einmal.",
+      );
       setStatus("offen");
       laeuft.current = false;
+      if (error.code === "23505") router.refresh();
       return;
     }
-    setGetragen(getragen + 1);
-    setStatus("angezogen");
+    setEintraege([...eintraege, { tag: getragen + 1, datum: heute }]);
+    setStatus("offen");
+    // Den Kalender mit dem neu markierten Tag ins Bild holen – ohne Animation bei „Bewegung reduzieren“.
+    const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() => runde.current?.scrollIntoView({ block: "end", behavior: ruhig ? "auto" : "smooth" }));
     // Der Knopf ist jetzt weg; die Sperre wieder frei, damit an Tag 27 „Neue Runde starten“ geht.
     laeuft.current = false;
   }
@@ -61,7 +77,7 @@ export default function TagesLook({ getragen: anfang, children }: { getragen: nu
     const { error } = await supabase.from("getragen").delete().gte("tag", 1);
     if (error) {
       setFehler("Die neue Runde konnte nicht starten. Versuch es bitte noch einmal.");
-      setStatus("angezogen");
+      setStatus("offen");
       laeuft.current = false;
       return;
     }
@@ -71,24 +87,6 @@ export default function TagesLook({ getragen: anfang, children }: { getragen: nu
 
   return (
     <>
-      <div>
-        <p className="text-label uppercase tracking-[0.12em] text-navy">
-          Tag {tag} von {TAGE}
-        </p>
-        <div
-          role="img"
-          aria-label={`${getragen} von ${TAGE} Tagen getragen`}
-          className="mt-2.5 grid w-fit grid-cols-9 gap-x-3 gap-y-2"
-        >
-          {Array.from({ length: TAGE }, (_, i) => (
-            <Kreis
-              key={i}
-              zustand={i < getragen ? "getragen" : i === getragen && status === "offen" ? "heute" : "offen"}
-            />
-          ))}
-        </div>
-      </div>
-
       {children}
 
       {fehler && (
@@ -112,10 +110,10 @@ export default function TagesLook({ getragen: anfang, children }: { getragen: nu
               {status === "neustart" ? "Startet …" : "Neue Runde starten"}
             </button>
           </div>
-        ) : status === "angezogen" ? (
+        ) : heuteGetragen ? (
           <p className="flex items-center gap-3 bg-sky p-4 text-label uppercase tracking-[0.08em] text-navy">
             <Check aria-hidden className="size-5 shrink-0" strokeWidth={1.75} />
-            Fertig angezogen – viel Erfolg beim Termin!
+            Heute getragen – der nächste Look kommt morgen.
           </p>
         ) : (
           <button
@@ -128,6 +126,31 @@ export default function TagesLook({ getragen: anfang, children }: { getragen: nu
           </button>
         )}
       </div>
+
+      <section ref={runde} aria-label="Deine Runde" className="mt-8 border-t border-linie pt-4">
+        <p className="text-label uppercase tracking-[0.12em] text-navy">
+          {getragen} von {TAGE} Looks getragen
+        </p>
+        <Kalender
+          getragen={eintraege.map((e) => e.datum)}
+          heute={heute}
+          gewaehlt={gewaehlt}
+          onWaehlen={setGewaehlt}
+        />
+        <div aria-live="polite">
+          {gewaehlt && gewaehlterTag && (
+            <div className="mt-4">
+              <h2 className="text-label uppercase tracking-[0.12em] text-navy">
+                Am {tagName(gewaehlt)} getragen
+              </h2>
+              <DreiTeile
+                look={looks[gewaehlterTag.tag - 1]}
+                label={`Dein Look vom ${tagName(gewaehlt)}`}
+              />
+            </div>
+          )}
+        </div>
+      </section>
     </>
   );
 }
