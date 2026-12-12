@@ -13,3 +13,4 @@
 - 2026-12-12 — Slice 1 ist die Capsule aus 16 Teilen im festen Raster mit zehn Looks. Zufall nach Art, Anlass, Kleid und „Zuletzt getragen am …“ gelten nicht mehr (Slice 2). — Projektbeschreibung in Linear (Entscheidung Markus/Product Owner)
 - 2026-12-12 — Look: Marke „Archive Studio“ aus Figma (Datei Archive-Studio); Tokens in src/app/globals.css, Schriften DM Serif Display und Albert Sans über next/font/google — INN-10
 - 2026-12-12 — Slice 1 ist die 3×3×3-Capsule: 3 Oberteile, 3 Layer, 3 Unterteile im Raster 3 × 3, 27 Looks; Schuhe in Slice 2. Ersetzt die Capsule aus 16 Teilen im Raster 4×4 — Entscheidung Product Owner
+- 2026-12-12 — Supabase-Projekt: outfit-schrank (Projekt-ID zqkglnkbifqogfwtbxeo, Region eu-central-1) — einziges Projekt dieses Repos
