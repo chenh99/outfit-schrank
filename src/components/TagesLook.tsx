@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check } from "lucide-react";
+import { Check, Shuffle } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { tagName, type Datum } from "@/lib/datum";
 import type { Look } from "@/lib/looks";
@@ -11,28 +11,30 @@ import DreiTeile from "@/components/DreiTeile";
 
 const TAGE = 27;
 
-export type Eintrag = { tag: number; datum: Datum };
+// look: welches der 27 Outfits (0 bis 26) an dem Tag getragen wurde
+export type Eintrag = { tag: number; look: number; datum: Datum };
 
 type Status = "offen" | "speichert" | "neustart";
 
-// Der Look von heute (children) mit „Ziehe ich an“, darunter der Fortschritt und der Kalender der Runde.
-// Pro Kalendertag zählt ein Look; das prüft auch die Datenbank (INN-34).
+// Das Outfit von heute mit „Ziehe ich an“ und „Anderes Outfit“, darunter der Fortschritt und der Kalender der Runde.
+// Pro Kalendertag zählt ein Outfit, und jedes der 27 kommt pro Runde nur einmal vor; beides prüft auch die Datenbank (INN-34).
 export default function TagesLook({
   eintraege: anfang,
   heute,
   looks,
-  children,
+  vorschlag,
 }: {
   eintraege: Eintrag[];
   heute: Datum;
   looks: Look[];
-  children: ReactNode;
+  vorschlag: number;
 }) {
   const router = useRouter();
   const [eintraege, setEintraege] = useState(anfang);
   const [status, setStatus] = useState<Status>("offen");
   const [fehler, setFehler] = useState<string | null>(null);
   const [gewaehlt, setGewaehlt] = useState<Datum | null>(null);
+  const [aktuell, setAktuell] = useState(vorschlag);
   // Sperre gegen zweimal schnell tippen – greift schon, bevor der Knopf neu gezeichnet ist.
   const laeuft = useRef(false);
   const runde = useRef<HTMLElement>(null);
@@ -41,15 +43,22 @@ export default function TagesLook({
   const geschafft = getragen >= TAGE;
   const heuteGetragen = eintraege.some((e) => e.datum === heute);
   const gewaehlterTag = eintraege.find((e) => e.datum === gewaehlt);
+  // Outfits, die in dieser Runde noch nicht getragen sind – außer dem, das gerade gezeigt wird.
+  const andere = looks.map((_, n) => n).filter((n) => n !== aktuell && !eintraege.some((e) => e.look === n));
+  const look = looks[aktuell];
+
+  function anderesOutfit() {
+    setAktuell(andere[Math.floor(Math.random() * andere.length)]);
+  }
 
   async function zieheIchAn() {
     if (laeuft.current) return;
     laeuft.current = true;
     setStatus("speichert");
     setFehler(null);
-    const { error } = await supabase.from("getragen").insert({ tag: getragen + 1 });
+    const { error } = await supabase.from("getragen").insert({ tag: getragen + 1, look: aktuell });
     if (error) {
-      // 23505: Heute ist schon ein Look eingetragen, z. B. auf einem anderen Handy.
+      // 23505: Heute (oder dieses Outfit) ist schon eingetragen, z. B. auf einem anderen Handy.
       setFehler(
         error.code === "23505"
           ? "Heute ist schon ein Outfit getragen. Das nächste kommt morgen."
@@ -60,7 +69,7 @@ export default function TagesLook({
       if (error.code === "23505") router.refresh();
       return;
     }
-    setEintraege([...eintraege, { tag: getragen + 1, datum: heute }]);
+    setEintraege([...eintraege, { tag: getragen + 1, look: aktuell, datum: heute }]);
     setStatus("offen");
     // Den Kalender mit dem neu markierten Tag ins Bild holen – ohne Animation bei „Bewegung reduzieren“.
     const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -87,7 +96,12 @@ export default function TagesLook({
 
   return (
     <>
-      {children}
+      <h1 className="mt-4 font-serif text-unterueberschrift text-navy">
+        Heute: {look.oberteil.kurzname}, {look.layer.kurzname}, {look.unterteil.kurzname}. So hast du das noch nie
+        getragen.
+      </h1>
+      {/* key: Bei „Anderes Outfit“ kommen die Bilder frisch, statt kurz die alten zu zeigen. */}
+      <DreiTeile key={aktuell} look={look} label="Dein Outfit aus drei Teilen" preload />
 
       {fehler && (
         <p role="alert" className="mt-4 text-body text-navy">
@@ -125,6 +139,17 @@ export default function TagesLook({
             Ziehe ich an
           </button>
         )}
+        {!geschafft && !heuteGetragen && andere.length > 0 && (
+          <button
+            type="button"
+            onClick={anderesOutfit}
+            disabled={status === "speichert"}
+            className="mt-3 flex h-knopf min-h-11 w-full items-center justify-center gap-2 rounded-ecke border border-navy px-6 text-body text-navy disabled:opacity-70"
+          >
+            <Shuffle aria-hidden className="size-4" strokeWidth={1.75} />
+            Anderes Outfit
+          </button>
+        )}
       </div>
 
       <section ref={runde} aria-label="Deine Runde" className="mt-8 border-t border-linie pt-4">
@@ -144,7 +169,7 @@ export default function TagesLook({
                 Am {tagName(gewaehlt)} getragen
               </h2>
               <DreiTeile
-                look={looks[gewaehlterTag.tag - 1]}
+                look={looks[gewaehlterTag.look]}
                 label={`Dein Outfit vom ${tagName(gewaehlt)}`}
               />
             </div>

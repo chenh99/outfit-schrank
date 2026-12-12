@@ -6,7 +6,6 @@ import { alleLooks } from "@/lib/looks";
 import { berlinDatum } from "@/lib/datum";
 import { anlassText, anlassVon } from "@/lib/anlaesse";
 import TagesLook from "@/components/TagesLook";
-import DreiTeile from "@/components/DreiTeile";
 import ZurueckLink from "@/components/ZurueckLink";
 
 export const metadata: Metadata = { title: "Outfit des Tages" };
@@ -44,8 +43,8 @@ export default async function LookPage({ searchParams }: PageProps<"/look">) {
     ladeTeile(),
     ladeGetragen(),
   ]);
-  // Mit Anlass kam man von „Anlass“, sonst direkt von der Startseite.
-  const zurueck = <ZurueckLink href={anlass ? "/anlass" : "/"} />;
+  // Zum Outfit kommt man immer über „Anlass“ – gewählt oder übersprungen.
+  const zurueck = <ZurueckLink href="/anlass" />;
 
   if (error || fortschrittFehler) {
     return (
@@ -71,13 +70,14 @@ export default async function LookPage({ searchParams }: PageProps<"/look">) {
     );
   }
 
-  // Jedes „Ziehe ich an“ ist ein Tag, höchstens einer pro Kalendertag. Nach 27 Tagen bleibt Look 27 stehen,
-  // bis eine neue Runde startet. Ist heute schon getragen, zeigt die Seite den Look von heute.
+  // Jedes „Ziehe ich an“ ist ein Tag, höchstens einer pro Kalendertag. Vorschlag ist das erste Outfit,
+  // das in dieser Runde noch fehlt; ist heute schon getragen, das von heute. Nach 27 Tagen bleibt das letzte stehen.
   const heute = berlinDatum(new Date());
-  const eintraege = (getragen ?? []).map((g) => ({ tag: g.tag, datum: berlinDatum(g.getragen_am) }));
+  const eintraege = (getragen ?? []).map((g) => ({ tag: g.tag, look: g.look, datum: berlinDatum(g.getragen_am) }));
   const heuteEintrag = eintraege.find((e) => e.datum === heute);
   const looks = alleLooks(nachArt("Oberteil"), nachArt("Layer"), nachArt("Unterteil"));
-  const look = looks[heuteEintrag ? heuteEintrag.tag - 1 : Math.min(eintraege.length, 26)];
+  const offen = looks.map((_, n) => n).find((n) => !eintraege.some((e) => e.look === n));
+  const vorschlag = heuteEintrag?.look ?? offen ?? eintraege.at(-1)?.look ?? 0;
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-rand pb-6">
@@ -89,13 +89,13 @@ export default async function LookPage({ searchParams }: PageProps<"/look">) {
         </p>
       )}
       {/* key: Lädt die Seite mit neuem Stand (z. B. nach „Neue Runde starten“ oder an einem neuen Tag), beginnt der Baustein frisch. */}
-      <TagesLook key={`${eintraege.length}-${heute}`} eintraege={eintraege} heute={heute} looks={looks}>
-        <h1 className="mt-4 font-serif text-unterueberschrift text-navy">
-          Heute: {look.oberteil.kurzname}, {look.layer.kurzname}, {look.unterteil.kurzname}. So hast du das
-          noch nie getragen.
-        </h1>
-        <DreiTeile look={look} label="Dein Outfit aus drei Teilen" preload />
-      </TagesLook>
+      <TagesLook
+        key={`${eintraege.length}-${heute}`}
+        eintraege={eintraege}
+        heute={heute}
+        looks={looks}
+        vorschlag={vorschlag}
+      />
     </main>
   );
 }

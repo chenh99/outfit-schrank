@@ -91,11 +91,16 @@ export default function Kalender({
                 const istGetragen = getragen.includes(datum);
                 const istHeute = datum === heute;
                 const istGewaehlt = datum === gewaehlt;
-                // Gewählt: kobaltblau, getragen: navy, offen: nur die Zahl. Heute bekommt zusätzlich einen Ring.
+                // Heute: voll gefüllt (navy). Vergangene getragene Tage: eingekringelt. Gewählt: kobaltblau.
                 const kreis = [
                   "mx-auto flex size-11 items-center justify-center rounded-full text-body",
-                  istGewaehlt ? "bg-kobalt text-weiss" : istGetragen ? "bg-navy text-weiss" : "text-navy",
-                  istHeute ? "border-2 border-navy ring-2 ring-inset ring-ivory" : "",
+                  istGewaehlt
+                    ? "bg-kobalt text-weiss"
+                    : istHeute
+                      ? "bg-navy text-weiss"
+                      : istGetragen
+                        ? "border-2 border-navy text-navy"
+                        : "text-navy",
                 ].join(" ");
                 return (
                   <td key={i} className="p-0.5">

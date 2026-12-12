@@ -55,7 +55,7 @@ export default async function Home() {
               </p>
             )}
             <Link
-              href={voll ? "/look" : "/schrank/hochladen"}
+              href={voll ? "/anlass" : "/schrank/hochladen"}
               className="mt-4 flex h-knopf min-h-11 items-center justify-center rounded-ecke bg-navy px-6 text-body text-weiss"
             >
               {voll ? "Outfit des Tages" : "Teile hochladen"}

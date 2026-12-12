@@ -70,11 +70,11 @@ export async function ladeTeile() {
     .returns<Teil[]>();
 }
 
-// Die getragenen Tage der Runde mit Zeitpunkt – INN-8, Kalender INN-34.
+// Die getragenen Tage der Runde mit Outfit (0 bis 26) und Zeitpunkt – INN-8, Kalender INN-34.
 export async function ladeGetragen() {
   return supabase
     .from("getragen")
-    .select("tag, getragen_am")
+    .select("tag, look, getragen_am")
     .order("tag")
-    .returns<{ tag: number; getragen_am: string }[]>();
+    .returns<{ tag: number; look: number; getragen_am: string }[]>();
 }
