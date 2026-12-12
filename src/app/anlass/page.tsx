@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
+import ZurueckLink from "@/components/ZurueckLink";
 import { ladeTeile } from "@/lib/schrank";
 import { ANLAESSE, anlassText } from "@/lib/anlaesse";
 
@@ -13,7 +14,8 @@ export default async function AnlassPage() {
   const leer = !error && (teile?.length ?? 0) === 0;
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-rand pb-6 pt-5">
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-rand pb-6">
+      <ZurueckLink href="/schrank" />
       {/* Vorlage: Block „NACH ANLASS“ im mobilen Menü (Figma Archive Studio) */}
       <h1 className="text-label uppercase tracking-[0.12em] text-navy">Nach Anlass</h1>
 

@@ -6,6 +6,7 @@ import { ARTEN, FELDER, fotoUrl, ladeFortschritt, ladeTeile, type Art, type Teil
 import { lookNummer } from "@/lib/looks";
 import { anlassText, anlassVon } from "@/lib/anlaesse";
 import TagesLook from "@/components/TagesLook";
+import ZurueckLink from "@/components/ZurueckLink";
 
 export const metadata: Metadata = { title: "Look des Tages" };
 
@@ -42,10 +43,13 @@ export default async function LookPage({ searchParams }: PageProps<"/look">) {
     ladeTeile(),
     ladeFortschritt(),
   ]);
+  // Mit Anlass kam man von „Anlass“, sonst direkt von der Startseite.
+  const zurueck = <ZurueckLink href={anlass ? "/anlass" : "/"} />;
 
   if (error || fortschrittFehler) {
     return (
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-rand pb-6 pt-5">
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-rand pb-6">
+        {zurueck}
         <h1 className="font-serif text-unterueberschrift text-navy">Look des Tages</h1>
         <p role="alert" className="mt-4 text-body text-navy">
           Dein Schrank konnte gerade nicht geladen werden. Lade die Seite bitte neu.
@@ -59,7 +63,8 @@ export default async function LookPage({ searchParams }: PageProps<"/look">) {
 
   if (teile.length === 0 || fehlt.some((f) => f.anzahl > 0)) {
     return (
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-rand pb-6 pt-5">
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-rand pb-6">
+        {zurueck}
         <ZumHochladen satz={teile.length === 0 ? "Lade zuerst deine Teile hoch." : fehltSatz(fehlt)} />
       </main>
     );
@@ -71,7 +76,8 @@ export default async function LookPage({ searchParams }: PageProps<"/look">) {
   const drei = [look.oberteil, look.layer, look.unterteil];
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-rand pb-6 pt-4">
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-rand pb-6">
+      {zurueck}
       {anlass && (
         <p className="mb-4 border-b border-linie pb-3 text-label uppercase tracking-[0.12em] text-navy">
           <span className="sr-only">Anlass: </span>
