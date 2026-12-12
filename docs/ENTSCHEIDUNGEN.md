@@ -5,3 +5,4 @@
 
 - 2026-10-08 — Stack: Next.js + Tailwind + Supabase + Vercel — Kursvorgabe
 - 2026-10-08 — Sprache der Oberfläche: Deutsch — Zielgruppe NDU-Studierende
+- 2026-12-12 — Issues liegen in Linear, Team INN, Projekt Produkt 3 · Outfit aus dem eigenen Schrank; es gilt docs/INNOLAB.md — Innolab-Regeln
