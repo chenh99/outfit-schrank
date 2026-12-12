@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
+import HeroRaster from "@/components/HeroRaster";
 import { ladeFortschritt, ladeTeile } from "@/lib/schrank";
 
 const TEILE = 9;
@@ -25,16 +25,9 @@ export default async function Home() {
         Curated · Minimalistic · Effortless
       </p>
 
-      {/* Gekürzt, damit am Handy (375 × 667) Überschrift, Satz und Knopf ohne Scrollen sichtbar sind. */}
-      <div className="relative h-[min(40svh,420px)] w-full">
-        <Image
-          src="/startseite.jpg"
-          alt="Frau in grauer Strickjacke und Nadelstreifenhose auf einer Holzbank"
-          fill
-          sizes="100vw"
-          preload
-          className="object-cover object-[50%_35%]"
-        />
+      {/* Klein genug, dass am Handy (375 × 667) Überschrift und „Look des Tages“ ohne Scrollen sichtbar sind. */}
+      <div className="w-full pt-5">
+        <HeroRaster />
       </div>
 
       <div className="mx-auto flex w-full max-w-5xl flex-col px-rand pb-6 pt-5">
@@ -62,6 +55,13 @@ export default async function Home() {
             </Link>
           </>
         )}
+        {/* In den Schrank kommt man immer – auch wenn er voll ist oder nicht geladen werden konnte. */}
+        <Link
+          href="/schrank"
+          className="mt-3 inline-flex h-knopf min-h-11 items-center justify-center self-start rounded-ecke border border-navy px-6 text-body text-navy"
+        >
+          Mein Schrank
+        </Link>
       </div>
     </main>
   );

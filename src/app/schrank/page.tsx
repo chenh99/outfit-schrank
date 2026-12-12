@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import Farbpunkt from "@/components/Farbpunkt";
+import ZurueckLink from "@/components/ZurueckLink";
 import { BEISPIELE, artVonFeld, fotoUrl, ladeTeile } from "@/lib/schrank";
 
 export const metadata: Metadata = { title: "Schrank" };
@@ -17,7 +18,8 @@ export default async function SchrankPage() {
   let erstesFoto = true;
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-rand pb-6 pt-4">
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-rand pb-6">
+      <ZurueckLink href="/" />
       <h1 className="font-serif text-unterueberschrift text-navy">3×3×3</h1>
       <p className="mt-1 text-label text-navy">
         {anzahl} von 9
